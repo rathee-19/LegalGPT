@@ -1,0 +1,2160 @@
+2025-11-17 16:21:15,411 ERROR Fatal error in build_pinecone: init is no longer a top-level attribute of the pinecone package.
+
+Please create an instance of the Pinecone class instead.
+
+Example:
+
+    import os
+    from pinecone import Pinecone, ServerlessSpec
+
+    pc = Pinecone(
+        api_key=os.environ.get("PINECONE_API_KEY")
+    )
+
+    # Now do stuff
+    if 'my_index' not in pc.list_indexes().names():
+        pc.create_index(
+            name='my_index',
+            dimension=1536,
+            metric='euclidean',
+            spec=ServerlessSpec(
+                cloud='aws',
+                region='us-west-2'
+            )
+        )
+
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 121, in main
+    pindex = init_pinecone_and_index(dim)
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 68, in init_pinecone_and_index
+    pinecone.init(api_key=PINECONE_API_KEY, environment=PINECONE_ENV)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/deprecation_warnings.py", line 40, in init
+    raise AttributeError(msg)
+AttributeError: init is no longer a top-level attribute of the pinecone package.
+
+Please create an instance of the Pinecone class instead.
+
+Example:
+
+    import os
+    from pinecone import Pinecone, ServerlessSpec
+
+    pc = Pinecone(
+        api_key=os.environ.get("PINECONE_API_KEY")
+    )
+
+    # Now do stuff
+    if 'my_index' not in pc.list_indexes().names():
+        pc.create_index(
+            name='my_index',
+            dimension=1536,
+            metric='euclidean',
+            spec=ServerlessSpec(
+                cloud='aws',
+                region='us-west-2'
+            )
+        )
+
+
+2025-11-17 16:24:03,997 ERROR Failed to create index using ServerlessSpec on new Pinecone client.
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 135, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric)
+TypeError: create_index() missing 1 required positional argument: 'spec'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 143, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric, spec=spec)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/pinecone.py", line 334, in create_index
+    return self.db.index.create(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/require_kwargs.py", line 14, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_control/resources/sync/index.py", line 81, in create
+    resp = self._index_api.create_index(create_index_request=req)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_control/api/manage_indexes_api.py", line 322, in __create_index
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 44, in raise_exceptions_or_return
+    raise NotFoundException(http_resp=r)
+pinecone.exceptions.exceptions.NotFoundException: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '30b5df0f1ecfd9a89f0a4a415264999c', 'date': 'Mon, 17 Nov 2025 10:54:04 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+
+2025-11-17 16:24:04,074 ERROR Fatal error in build_pinecone: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '30b5df0f1ecfd9a89f0a4a415264999c', 'date': 'Mon, 17 Nov 2025 10:54:04 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 135, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric)
+TypeError: create_index() missing 1 required positional argument: 'spec'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 237, in main
+    create_index(client, is_legacy, PINECONE_INDEX, dimension=dim, metric="cosine")
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 147, in create_index
+    raise e
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 143, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric, spec=spec)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/pinecone.py", line 334, in create_index
+    return self.db.index.create(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/require_kwargs.py", line 14, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_control/resources/sync/index.py", line 81, in create
+    resp = self._index_api.create_index(create_index_request=req)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_control/api/manage_indexes_api.py", line 322, in __create_index
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 44, in raise_exceptions_or_return
+    raise NotFoundException(http_resp=r)
+pinecone.exceptions.exceptions.NotFoundException: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '30b5df0f1ecfd9a89f0a4a415264999c', 'date': 'Mon, 17 Nov 2025 10:54:04 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+
+2025-11-17 16:24:34,655 ERROR Failed to create index using ServerlessSpec on new Pinecone client.
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 135, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric)
+TypeError: create_index() missing 1 required positional argument: 'spec'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 143, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric, spec=spec)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/pinecone.py", line 334, in create_index
+    return self.db.index.create(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/require_kwargs.py", line 14, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_control/resources/sync/index.py", line 81, in create
+    resp = self._index_api.create_index(create_index_request=req)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_control/api/manage_indexes_api.py", line 322, in __create_index
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 44, in raise_exceptions_or_return
+    raise NotFoundException(http_resp=r)
+pinecone.exceptions.exceptions.NotFoundException: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '1a1a72733871354548c3228f0d4d2350', 'date': 'Mon, 17 Nov 2025 10:54:34 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+
+2025-11-17 16:24:34,726 ERROR Fatal error in build_pinecone: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '1a1a72733871354548c3228f0d4d2350', 'date': 'Mon, 17 Nov 2025 10:54:34 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 135, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric)
+TypeError: create_index() missing 1 required positional argument: 'spec'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 237, in main
+    create_index(client, is_legacy, PINECONE_INDEX, dimension=dim, metric="cosine")
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 147, in create_index
+    raise e
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 143, in create_index
+    client.create_index(name=name, dimension=dimension, metric=metric, spec=spec)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/pinecone.py", line 334, in create_index
+    return self.db.index.create(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/require_kwargs.py", line 14, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_control/resources/sync/index.py", line 81, in create
+    resp = self._index_api.create_index(create_index_request=req)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_control/api/manage_indexes_api.py", line 322, in __create_index
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 44, in raise_exceptions_or_return
+    raise NotFoundException(http_resp=r)
+pinecone.exceptions.exceptions.NotFoundException: (404)
+Reason: Not Found
+HTTP response headers: HTTPHeaderDict({'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*', 'vary': 'origin,access-control-request-method,access-control-request-headers', 'access-control-expose-headers': '*', 'x-pinecone-api-version': '2025-04', 'x-cloud-trace-context': '1a1a72733871354548c3228f0d4d2350', 'date': 'Mon, 17 Nov 2025 10:54:34 GMT', 'server': 'Google Frontend', 'Content-Length': '102', 'Via': '1.1 google', 'Alt-Svc': 'h3=":443"; ma=2592000,h3-29=":443"; ma=2592000'})
+HTTP response body: {"error":{"code":"NOT_FOUND","message":"Resource cloud: gcp region: us-west1 not found"},"status":404}
+
+2025-11-17 16:26:46,307 ERROR Pinecone upsert failed for batch 0 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '2163', 'x-pinecone-request-id': '2828376952506163015', 'x-envoy-upstream-service-time': '31', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '2163', 'x-pinecone-request-id': '2828376952506163015', 'x-envoy-upstream-service-time': '31', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:26:50,168 ERROR Pinecone upsert failed for batch 64 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:50 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '385', 'x-pinecone-request-id': '2329165812488432257', 'x-envoy-upstream-service-time': '8', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:50 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '385', 'x-pinecone-request-id': '2329165812488432257', 'x-envoy-upstream-service-time': '8', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:26:56,498 ERROR Pinecone upsert failed for batch 128 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:56 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '107', 'x-pinecone-request-id': '3239603326173783746', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:56:56 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '107', 'x-pinecone-request-id': '3239603326173783746', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:02,889 ERROR Pinecone upsert failed for batch 192 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:02 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '657880661437171917', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:02 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '657880661437171917', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:09,253 ERROR Pinecone upsert failed for batch 256 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:09 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '3100181673089435600', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:09 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '3100181673089435600', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:15,647 ERROR Pinecone upsert failed for batch 320 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '129', 'x-pinecone-request-id': '4487589048372567844', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '129', 'x-pinecone-request-id': '4487589048372567844', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:22,230 ERROR Pinecone upsert failed for batch 384 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:22 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '143', 'x-pinecone-request-id': '1609240326511408920', 'x-envoy-upstream-service-time': '38', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:22 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '143', 'x-pinecone-request-id': '1609240326511408920', 'x-envoy-upstream-service-time': '38', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:28,556 ERROR Pinecone upsert failed for batch 448 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:28 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '109', 'x-pinecone-request-id': '4249218378665556159', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:28 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '109', 'x-pinecone-request-id': '4249218378665556159', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:34,852 ERROR Pinecone upsert failed for batch 512 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:34 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '1161432124590272702', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:34 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '1161432124590272702', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:41,556 ERROR Pinecone upsert failed for batch 576 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:41 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '106', 'x-pinecone-request-id': '3939455590259142990', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:41 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '106', 'x-pinecone-request-id': '3939455590259142990', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:44,791 ERROR Pinecone upsert failed for batch 640 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:44 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '4111112766900794008', 'x-envoy-upstream-service-time': '23', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:44 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '4111112766900794008', 'x-envoy-upstream-service-time': '23', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:48,243 ERROR Pinecone upsert failed for batch 704 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:48 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '123', 'x-pinecone-request-id': '5142800699926722150', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:48 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '123', 'x-pinecone-request-id': '5142800699926722150', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:51,623 ERROR Pinecone upsert failed for batch 768 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:51 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '7236198268130387191', 'x-envoy-upstream-service-time': '7', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:51 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '7236198268130387191', 'x-envoy-upstream-service-time': '7', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:54,869 ERROR Pinecone upsert failed for batch 832 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:54 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '5185134012699063345', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:54 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '5185134012699063345', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:27:58,027 ERROR Pinecone upsert failed for batch 896 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:57 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '123', 'x-pinecone-request-id': '1952665354719392119', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:57:57 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '123', 'x-pinecone-request-id': '1952665354719392119', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:01,165 ERROR Pinecone upsert failed for batch 960 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:01 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '5560371728248424131', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:01 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '5560371728248424131', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:05,206 ERROR Pinecone upsert failed for batch 1024 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:05 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '801346843232380974', 'x-envoy-upstream-service-time': '2', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:05 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '801346843232380974', 'x-envoy-upstream-service-time': '2', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:08,651 ERROR Pinecone upsert failed for batch 1088 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:08 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '94', 'x-pinecone-request-id': '4171953522543062429', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:08 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '94', 'x-pinecone-request-id': '4171953522543062429', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:11,905 ERROR Pinecone upsert failed for batch 1152 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '6346331373003601591', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '6346331373003601591', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:15,143 ERROR Pinecone upsert failed for batch 1216 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '4922916960732693529', 'x-envoy-upstream-service-time': '2', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '4922916960732693529', 'x-envoy-upstream-service-time': '2', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:21,953 ERROR Pinecone upsert failed for batch 1280 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:21 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '104', 'x-pinecone-request-id': '769039516182726337', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:21 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '104', 'x-pinecone-request-id': '769039516182726337', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:29,258 ERROR Pinecone upsert failed for batch 1344 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:29 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '126', 'x-pinecone-request-id': '3293330435901487403', 'x-envoy-upstream-service-time': '22', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:29 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '126', 'x-pinecone-request-id': '3293330435901487403', 'x-envoy-upstream-service-time': '22', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:36,234 ERROR Pinecone upsert failed for batch 1408 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:36 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '130', 'x-pinecone-request-id': '2805850390928237799', 'x-envoy-upstream-service-time': '27', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:36 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '130', 'x-pinecone-request-id': '2805850390928237799', 'x-envoy-upstream-service-time': '27', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:43,235 ERROR Pinecone upsert failed for batch 1472 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:43 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '6849916897622985423', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:43 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '6849916897622985423', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:50,648 ERROR Pinecone upsert failed for batch 1536 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:50 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '127', 'x-pinecone-request-id': '3968024569787786262', 'x-envoy-upstream-service-time': '23', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:50 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '127', 'x-pinecone-request-id': '3968024569787786262', 'x-envoy-upstream-service-time': '23', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:28:57,426 ERROR Pinecone upsert failed for batch 1600 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:57 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '107', 'x-pinecone-request-id': '8802264572775801604', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:58:57 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '107', 'x-pinecone-request-id': '8802264572775801604', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:04,963 ERROR Pinecone upsert failed for batch 1664 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '2655270637070642253', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:04 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '2655270637070642253', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:11,557 ERROR Pinecone upsert failed for batch 1728 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '128', 'x-pinecone-request-id': '8207772653355058955', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '128', 'x-pinecone-request-id': '8207772653355058955', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:19,204 ERROR Pinecone upsert failed for batch 1792 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:19 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '3744860799956796956', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:19 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '3744860799956796956', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:26,361 ERROR Pinecone upsert failed for batch 1856 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:26 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '130', 'x-pinecone-request-id': '759602753300124944', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:26 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '130', 'x-pinecone-request-id': '759602753300124944', 'x-envoy-upstream-service-time': '26', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:33,171 ERROR Pinecone upsert failed for batch 1920 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:33 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '587224467492109586', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:33 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '108', 'x-pinecone-request-id': '587224467492109586', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:40,109 ERROR Pinecone upsert failed for batch 1984 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:40 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '137', 'x-pinecone-request-id': '5640309723701504589', 'x-envoy-upstream-service-time': '34', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:40 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '137', 'x-pinecone-request-id': '5640309723701504589', 'x-envoy-upstream-service-time': '34', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:43,661 ERROR Pinecone upsert failed for batch 2048 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:43 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '118', 'x-pinecone-request-id': '3405691892450251156', 'x-envoy-upstream-service-time': '21', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:43 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '118', 'x-pinecone-request-id': '3405691892450251156', 'x-envoy-upstream-service-time': '21', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:46,883 ERROR Pinecone upsert failed for batch 2112 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '8858370335471552273', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:46 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '8858370335471552273', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:50,062 ERROR Pinecone upsert failed for batch 2176 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:49 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '102', 'x-pinecone-request-id': '2458374288319143173', 'x-envoy-upstream-service-time': '5', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:49 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '102', 'x-pinecone-request-id': '2458374288319143173', 'x-envoy-upstream-service-time': '5', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:53,179 ERROR Pinecone upsert failed for batch 2240 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:53 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '4855335638844332163', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:53 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '4855335638844332163', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:56,370 ERROR Pinecone upsert failed for batch 2304 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:56 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '8219331321374087086', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:56 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '8219331321374087086', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:29:59,477 ERROR Pinecone upsert failed for batch 2368 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:59 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '2935750120987522245', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 10:59:59 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '2935750120987522245', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:02,635 ERROR Pinecone upsert failed for batch 2432 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:02 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '7922875266994982984', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:02 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '99', 'x-pinecone-request-id': '7922875266994982984', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:05,739 ERROR Pinecone upsert failed for batch 2496 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:05 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '98', 'x-pinecone-request-id': '5553299844730518430', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:05 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '98', 'x-pinecone-request-id': '5553299844730518430', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:08,990 ERROR Pinecone upsert failed for batch 2560 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:08 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '3396340889110765109', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:08 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '3396340889110765109', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:12,038 ERROR Pinecone upsert failed for batch 2624 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '101', 'x-pinecone-request-id': '6577294999741141192', 'x-envoy-upstream-service-time': '6', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:11 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '101', 'x-pinecone-request-id': '6577294999741141192', 'x-envoy-upstream-service-time': '6', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:15,237 ERROR Pinecone upsert failed for batch 2688 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '6891929225731950196', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:15 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-pinecone-request-id': '6891929225731950196', 'x-envoy-upstream-service-time': '24', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:18,291 ERROR Pinecone upsert failed for batch 2752 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:18 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '946822377474820938', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:18 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '100', 'x-pinecone-request-id': '946822377474820938', 'x-envoy-upstream-service-time': '4', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:21,452 ERROR Pinecone upsert failed for batch 2816 sub 0: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:21 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '89', 'x-pinecone-request-id': '832904071879438804', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 49, in raise_exceptions_or_return
+    raise PineconeApiException(http_resp=r)
+pinecone.exceptions.exceptions.PineconeApiException: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:21 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '89', 'x-pinecone-request-id': '832904071879438804', 'x-envoy-upstream-service-time': '3', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 768 does not match the dimension of the index 1024","details":[]}
+
+2025-11-17 16:30:24,603 ERROR Pinecone upsert failed for batch 2880 sub 0: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:24 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 38, in raise_exceptions_or_return
+    raise UnauthorizedException(http_resp=r)
+pinecone.exceptions.exceptions.UnauthorizedException: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:24 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+
+2025-11-17 16:30:29,439 ERROR Pinecone upsert failed for batch 2944 sub 0: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:28 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 38, in raise_exceptions_or_return
+    raise UnauthorizedException(http_resp=r)
+pinecone.exceptions.exceptions.UnauthorizedException: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:28 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+
+2025-11-17 16:30:34,046 ERROR Pinecone upsert failed for batch 3008 sub 0: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:33 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+Traceback (most recent call last):
+  File "/Users/sanchitjalan/Desktop/7th_sem/LMA_Project/lma-major-project-gurgaon_baddie_hunters/build_pinecone.py", line 281, in main
+    pindex.upsert(vectors=sub)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 30, in inner_func
+    raise e from e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/utils/error_handling.py", line 15, in inner_func
+    return func(*args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 212, in upsert
+    return self._upsert_batch(vectors, namespace, _check_type, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/db_data/index.py", line 238, in _upsert_batch
+    return self._vector_api.upsert_vectors(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 102, in __call__
+    return self.callable(self, *args, **kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/core/openapi/db_data/api/vector_operations_api.py", line 675, in __upsert_vectors
+    return self.call_with_http_info(**kwargs)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/endpoint.py", line 134, in call_with_http_info
+    return self.api_client.call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 306, in call_api
+    return self.__call_api(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 182, in __call_api
+    raise e
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 170, in __call_api
+    response_data = self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/api_client.py", line 386, in request
+    return self.rest_client.POST(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 146, in POST
+    return self.request(
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_urllib3.py", line 267, in request
+    return raise_exceptions_or_return(r)
+  File "/Users/sanchitjalan/Library/Python/3.9/lib/python/site-packages/pinecone/openapi_support/rest_utils.py", line 38, in raise_exceptions_or_return
+    raise UnauthorizedException(http_resp=r)
+pinecone.exceptions.exceptions.UnauthorizedException: (401)
+Reason: Unauthorized
+HTTP response headers: HTTPHeaderDict({'Date': 'Mon, 17 Nov 2025 11:00:33 GMT', 'Content-Type': 'text/plain', 'Content-Length': '12', 'Connection': 'keep-alive', 'x-pinecone-auth-rejected-reason': 'Malformed domain', 'www-authenticate': 'Malformed domain', 'server': 'envoy'})
+HTTP response body: Unauthorized
+

@@ -1,0 +1,136 @@
+You are a Subject Matter Expert AI.
+Use the following retrieved context to answer the user's question.
+
+CONTEXT:
+Source (Culpable Homicide and Murder by Justice KN Basha.pdf, GRANDCHILD):
+--- Page 39 ---
+ 
+39
+IV. 
+Distinction between Sec304 part I and part II IPC: 
+ 
+In the case of Rampal v. State of U.P (2012) 8 SCC 289, the Hon’ble Supreme 
+Court made the following observations while discussing the application of Sec302 
+and Sec 304 IPC,  
+“Having noticed the distinction between 'murder' and 'culpable homicide not 
+amounting to murder', now we are required to explain the distinction between the 
+application of Section 302 of the Code on the one hand and Section 304 of the Code 
+on the other.  
+In Ajit Singh v. State of Punjab [(2011) 9 SCC 462], the Court held that in order to 
+hold whether an offence would fall under Section 302 or Section 304 Part I of the 
+Code, the courts have to be extremely cautious in examining whether the same falls 
+under Section 300 of the Code which states whether a culpable homicide is murder, 
+or would it fall under its five exceptions which lay down when culpable homicide is 
+not murder. In other words, Section 300 states both, what is murder and what is 
+not. First finds place in Section 300 in its four stated categories, while the second 
+finds detailed mention in the stated five exceptions to Section 300. The legislature in 
+its wisdom, thus, covered the entire gamut of culpable homicide that 'amounting to 
+murder' as well as that 'not amounting to murder' in a composite manner in Section 
+300 of the Code. Sections 302 and 304 of the Code are primarily the punitive 
+provisions. They declare what punishment a person would be liable to be awarded, if 
+he commits either of the offences. 
+An analysis of these two Sections must be done having regard to what is common to 
+the offences and what is special to each one of them. The offence of culpable 
+homicide is thus an offence which may or may not be murder. If it is murder, then it is 
+culpable homicide amounting to murder, for which punishment is prescribed in 
+Section 302 of the Code. This Section deals with cases not covered by that Section
+
+---
+
+Source (Culpable Homicide and Murder by Justice KN Basha.pdf, GRANDCHILD):
+inner part of left thigh caused rupture of any important blood vessel and that it was 
+sufficient in the ordinary course of nature to cause the death. Keeping in view the 
+situs and nature of injury and in the absence of evidence elicited from the 
+doctor that the said injury was sufficient in the ordinary course of nature to 
+cause death, we are of the view that it is a fit case where the conviction of the 
+appellant under Section 302 IPC should be under Section 304 Part 1 IPC. 
+ 
+14. In the result, the conviction of the appellant under Section 302 IPC is modified as 
+conviction under Section 304 Part 1 IPC and the appellant is sentenced to undergo 
+ten years rigorous imprisonment and the appeal is partly allowed.”
+
+---
+
+Source (Culpable Homicide and Murder by Justice KN Basha.pdf, GRANDCHILD):
+appellant contened that the conviction could at best be valid under Section 304 Part I 
+and not under Section 302 of the IPC. The Apex court held that, there is no reason 
+for the assault except an assertion that the appellant was unhappy with a female 
+inmate of the house of prosecution party on a minor issue that she had received 
+some message on telephone but did not convey the same to the appellant.. It would 
+be natural for the family members of juvenile offender Balu on hearing his cries, to 
+rush for his help and when injury on the appellant has also been proved there is 
+sufficient material to infer the reasonable possibility of a grave and sudden 
+provocation.
+
+---
+
+Source (Culpable Homicide and Murder by Justice KN Basha.pdf, GRANDCHILD):
+--- Page 45 ---
+ 
+45
+court held that, under these circumstances clause I of S. 300, IPC is not 
+attracted. If A-2 had the intention to cause death, one would expect him to use 
+the sharp edge of the axe. The very fact that he used the blunt side of the axe 
+shows that he had no intention to cause the death. Further it is not a 
+premeditated act. Now coming to clause III of S. 300, IPC, admittedly he 
+caused only one injury with the blunt side of the axe, which unfortunately 
+resulted in the fracture of skull bone. Further this happened during the quarrel. 
+Under these circumstances, it is difficult to hold that he intended to cause that 
+particular injury which the Doctor found to be sufficient in the ordinary course 
+of nature to cause death. Under similar circumstances the courts have held 
+that the offence punishable would be one of culpable homicide as knowledge 
+that he was likely to cause death by such an act can be attributed to the 
+accused. Accordingly, the court set aside the conviction of the appellant under 
+S. 302, I.P.C. and the sentence of imprisonment for life thereunder. Instead 
+convicted him under S. 304, Part II  
+ 
+5. In Augustine Saldanha v. State of Karnataka AIR 2003 SC 3843, only one 
+blow was given in the darknight. Though it cannot be said as a rule of 
+universal application thatwhenever one blow is given application of Section 
+302 IPC will be ruled out and that even a single blow delivered with a heavy or 
+dangerous weapon on a vital part of the body would make the offence a 
+murder. On the peculiar facts found in the present case, we feel that clause 
+‘Thirdly’ of Section 300 cannot be applied. The blow was said to have been 
+delivered with a stick and in a pitch dark night of time in the forest 
+surroundings of the area where it occurred. It could not reasonably be stated 
+with any certainty that the accused chose that vital part of the body to inflict 
+the injury and that the blow wasaimed without any of such specific intention 
+could have landed on the head due to so many other circumstances, than due
+
+---
+
+Source (Culpable Homicide and Murder by Justice KN Basha.pdf, GRANDCHILD):
+--- Page 24 ---
+ 
+24
+ 
+In the case of Bhimanna v. State of Karnataka (2012) 9 SCC 650, Due to a dispute 
+over pathway, there was a sudden quarrel between the accused and the deceased. 
+The accused stopped attacking as soon as the deceased fell down. This is indicative 
+of the fact that there was no intention to kill and there was no premeditation. The 
+Apex court finally held that the accused should be convicted under s.304, 447,504 
+r/w 34 while setting aside the conviction u/s 302 r/w 34 IPC. 
+ 
+In Prabhakar Vithal Gholve v. State of Maharashtra (2016) 12 SCC 490,It was a 
+case of sudden fight without Pre meditation. There was no proof of motive and 
+injuries were present in the body of the accused.when injury on the appellant has 
+also been proved there is sufficient material to infer the reasonable possibility of a 
+grave and sudden provocation. it can be safely inferred that there was no intention 
+on the part of the accused persons to cause death. However, the injuries on head 
+did prove fatal and knowledge of such effect of the injuries can be fastened against 
+the appellant.Therefore the conviction of appellant under section 302 IPC, 
+substituted with conviction u/s 304 Part II IPC. The juvenile offender Balu went to the 
+house of the prosecution party and allegedly committed assault for which he was 
+overpowered. On his cries, the appellant and four others rushed with sticks.the 
+appellant assaulted the deceased by stick on head followed by Balu who also 
+assaulted the deceased by stick on head. The deceased fell down and died 
+immediately. The High court confirmed the appelant’s conviction u/s 302 IPC.the 
+appellant contened that the conviction could at best be valid under Section 304 Part I 
+and not under Section 302 of the IPC. The Apex court held that, there is no reason 
+for the assault except an assertion that the appellant was unhappy with a female 
+inmate of the house of prosecution party on a minor issue that she had received 
+some message on telephone but did not convey the same to the appellant.. It would
+
+QUESTION: Explain ipc section 302
+
+ANSWER:
